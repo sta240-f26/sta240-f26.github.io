@@ -1,0 +1,15 @@
+Consider this joint distribution for continuous random variables $R$ and $S$, written in hierarchical form:
+
+$$
+\begin{aligned}
+    R&\sim\text{Gamma}(\alpha,\, \beta)\\
+    S \mid R = r &\sim \text{ZJ}(r).
+\end{aligned}
+$$
+
+So, the conditional distribution of $S$ given $R = r$ belongs to the funky family you met in the previous problem, and we treat the fixed value of $r$ as the *parameter* in that distribution.
+
+a. Sketch the joint range of $(R,\,S)$;
+a. What is the joint density of $(R,\,S)$?
+a. What is the marginal density of $S$? This density is not familiar, so don't worry about trying to recognize it.
+a. What is the conditional density of $R$ given $S=s$? This density *is* familiar. What is it?

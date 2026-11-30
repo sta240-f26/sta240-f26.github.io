@@ -1,0 +1,13 @@
+My evil twin Zohn Jito invented a new family of distributions to wreck your life. If a continuous random variable $X$ has *Zohn Jito's distribution*, then its density is 
+
+$$
+f(x)=\theta(x+1)^{-(\theta+1)}\quad x>0,
+$$
+
+where the parameter $\theta>0$ is treated as a constant. If $X$ has this distribution for a particular value of $\theta$, we write $X\sim\text{ZJ}(\theta)$. 
+
+Let $X\sim\text{ZJ}(\theta)$ and define a new random variable $Y=g(X)=\ln(X+1)$.
+
+a. Sketch what the function $g$ looks like on the range of $X$.
+a. What is the range of $Y$?
+a. What is the density of $Y$? Do you recognize it?
