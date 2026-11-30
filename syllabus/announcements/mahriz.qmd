@@ -1,0 +1,9 @@
+## Duke Tech Workshop
+
+The event will introduce students to Google's Antigravity CLI through hands on activities, and we'll also have free Google Cloud credits, food, and a $50 innovative design award.
+
+The workshop is on Monday, November 30th, from 6:30–7:30 PM in Wilkinson Room 132.
+
+![](announcements/images/who-knows.png){width="50%"}
+
+

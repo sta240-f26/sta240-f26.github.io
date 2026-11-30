@@ -7,6 +7,8 @@ format: html
 
 {{< include announcements/duke-symphony-december.qmd >}}
 
+{{< include announcements/mahriz.qmd >}}
+
 {{< include announcements/chamber.qmd >}}
 
 {{< include announcements/chronicle.qmd >}}
