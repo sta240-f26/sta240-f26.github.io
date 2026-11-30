@@ -724,9 +724,9 @@ Definition: estimator
 L(\hat{\theta}_n,\,\theta)&amp;=(\hat{\theta}_n-\theta)^2 &amp;&amp; \text{squared error loss}\\
 L(\hat{\theta}_n,\,\theta)&amp;=|\hat{\theta}_n-\theta| &amp;&amp; \text{absolute error}\\
 L(\hat{\theta}_n,\,\theta)&amp;=\begin{cases}
-0 &amp; \hat{\theta}_n\neq\theta
+0 &amp; \hat{\theta}_n=\theta
 \\
-1 &amp; \hat{\theta}_n=\theta
+1 &amp; \hat{\theta}_n\neq\theta
 \end{cases} &amp;&amp; \text{zero-one loss}.
 \end{aligned}
 \]</span></p>
@@ -896,7 +896,7 @@ Definition: consistency
 P(L_n&lt;\theta &lt; U_n)=1-\alpha,
 \]</span></p>
 <p>where <span class="math inline">\(0 &lt; \alpha&lt; 1/2\)</span> is the user-defined <strong>coverage level</strong>. So, if you want a 95% confidence interval, <span class="math inline">\(\alpha=0.05\)</span>; If you want 90%, <span class="math inline">\(\alpha = 0.1\)</span>, and so on. Newcomers find confidence intervals challenging because the interpretation is subtle and somewhat at odds with how we <em>wish</em> such an interval behaved. The bounds of the interval are computed from the data, so just like an estimator, the bounds are random. The statement <span class="math inline">\(P(L_n&lt;\theta &lt; U_n)=1-\alpha\)</span> refers to the sampling distribution of the <em>random</em> interval bounds. The true but unknown value <span class="math inline">\(\theta\)</span> is always a fixed constant.</p>
-<p><a href="https://rpsychologist.com/d3/ci/" class="uri">https://rpsychologist.com/d3/ci/</a></p>
+<p><a href="https://rpsychologist.com/d3/CI/" class="uri">https://rpsychologist.com/d3/CI/</a></p>
 </section><section id="example-bernoulli-data-coin-flip" class="level1"><h1>Example: Bernoulli data (coin flip)</h1>
 <p>To illustrate the concepts introduced above, let us consider the simplest possible inference problem. Imagine we have <em>binary</em> data:</p>
 <p><span class="math display">\[
@@ -933,7 +933,7 @@ E(\hat{\theta}_n)&amp;=\theta\\
 \end{aligned}
 \]</span></p>
 <p>So already, we see that the sample proportion is unbiased: <span class="math inline">\(\text{bias}(\hat{\theta}_n,\,\theta)=E(\hat{\theta}_n)-\theta=\theta-\theta=0\)</span>. As such, <span class="math inline">\(\text{MSE}(\hat{\theta}_n,\,\theta)=\text{var}(\hat{\theta}_n)=\theta(1-\theta)/n\to0\)</span> as <span class="math inline">\(n\to\infty\)</span>, so the estimator is consistent as well.</p>
-<p>That’s a great start already, but we can go further and characterize the entire sampling distribution exactly for any <span class="math inline">\(n\)</span>. We know that <span class="math inline">\(X_i\sim \text{Bern}(\theta)\)</span> and <span class="math inline">\(\hat{\theta}_n=\frac{1}{n}\sum\limits_{i=1}^nX_i\)</span>. Since <span class="math inline">\(\sum\limits_{i=1}^nX_i\sim\text{Binom}(n,\,p)\)</span>, <span class="math inline">\(\hat{\theta}_n\)</span> is just a “rescaled” binomial with:</p>
+<p>That’s a great start already, but we can go further and characterize the entire sampling distribution exactly for any <span class="math inline">\(n\)</span>. We know that <span class="math inline">\(X_i\sim \text{Bern}(\theta)\)</span> and <span class="math inline">\(\hat{\theta}_n=\frac{1}{n}\sum\limits_{i=1}^nX_i\)</span>. Since <span class="math inline">\(\sum\limits_{i=1}^nX_i\sim\text{Binom}(n,\,\theta)\)</span>, <span class="math inline">\(\hat{\theta}_n\)</span> is just a “rescaled” binomial with:</p>
 <p><span class="math display">\[
 \begin{aligned}
 \text{Range}(\hat{\theta}_n)&amp;=\left\{\frac{0}{n}=0,\,\frac{1}{n},\,\frac{2}{n},\,...,\,\frac{n-1}{n},\,\frac{n}{n}=1\right\}\\
@@ -988,8 +988,8 @@ shinyApp(ui, server)
 <p><span class="math display">\[
 \begin{aligned}
 f_Z(z)&amp;=\frac{1}{\sqrt{2\pi}}\exp\left(-\frac{1}{2}z^2\right), &amp;&amp; -\infty&lt;z&lt;\infty\\
-F_Z(t)&amp;=P(Z\leq z)\\
-&amp;=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^z\exp\left(-\frac{1}{2}t^2\right), &amp;&amp; -\infty&lt;z&lt;\infty.
+F_Z(z)&amp;=P(Z\leq z)\\
+&amp;=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^z\exp\left(-\frac{1}{2}t^2\right)\,\text{d}t, &amp;&amp; -\infty&lt;z&lt;\infty.
 \end{aligned}
 \]</span></p>
 <p>Use <span class="math inline">\(z(p)=F_Z^{-1}(p)\)</span> to denote the quantile function (ie the inverse cdf) of the standard normal. Some of its values are kinda famous: <span class="math inline">\(z(1/2)=0\)</span>, <span class="math inline">\(z(0.95)\approx 1.645\)</span>, <span class="math inline">\(z(0.975)\approx 1.96\)</span>, etc. For <span class="math inline">\(p&gt;1/2\)</span>, <span class="math inline">\(z(p)&gt;0\)</span>, and so by symmetry of the bell curve about zero,</p>
@@ -1024,7 +1024,7 @@ p-(1-p)
 </div>
 <p>So, if we have <span class="math inline">\(0&lt;\alpha&lt;1/2\)</span>, and we seek lower and upper bounds that swallow the middle <span class="math inline">\(1-\alpha\)</span> of the density and place <span class="math inline">\(\alpha/2\)</span> in either tail, we can take <span class="math inline">\(\pm z(1-\alpha/2)\)</span>, because</p>
 <p><span class="math display">\[
-2(1-\alpha/2)-1=2-\alpha+1=1-\alpha,
+2(1-\alpha/2)-1=2-\alpha-1=1-\alpha,
 \]</span></p>
 <p>and so <span class="math inline">\(P(-z(1-\alpha/2) &lt; Z &lt; z(1-\alpha/2))=1-\alpha\)</span>. Again:</p>
 <div class="cell">

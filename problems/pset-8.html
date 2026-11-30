@@ -60,9 +60,34 @@ ul.task-list li input[type="checkbox"] {
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script>
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 <meta property="og:title" content="Problem Set 8 – STA 240 Fall 2026">
-<meta property="og:description" content="Due Monday November 23 at 3PM">
+<meta property="og:description" content="Due Monday December 7 at 3PM">
 <meta property="og:site_name" content="STA 240 Fall 2026">
 </head>
 <body class="nav-sidebar docked quarto-light">
@@ -537,7 +562,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 <main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
 <h1 class="title">Problem Set 8</h1>
-<p class="subtitle lead">Due Monday November 23 at 3PM</p>
+<p class="subtitle lead">Due Monday December 7 at 3PM</p>
 </div>
 
 
@@ -552,13 +577,73 @@ ul.task-list li input[type="checkbox"] {
 
 
 </header><section id="problem-0" class="level2"><h2 class="anchored" data-anchor-id="problem-0">Problem 0</h2>
-<p>Recommend some music for us to listen to while we grade this.</p>
+<p>Doodle a cute character that will cheer you on during the last two weeks of our course.</p>
 </section><section id="problem-1" class="level2"><h2 class="anchored" data-anchor-id="problem-1">Problem 1</h2>
+<p>Consider the joint distribution of random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, written in hierarchical form:</p>
+<p><span class="math display">\[
+\begin{aligned}
+X&amp;\sim\textrm{Gamma}\left(\frac{d_2}{2},\, \frac{d_2}{2}\right)\\
+Y\,|\, X = x&amp;\sim\textrm{Gamma}\left(\frac{d_1}{2},\, \frac{d_1}{2}x\right).\\
+\end{aligned}
+\]</span></p>
+<p>Do some serious “massage and squint” to show that the marginal pdf of <span class="math inline">\(Y\)</span> is</p>
+<p><span class="math display">\[
+f_Y(y)=\frac{\Gamma\left(\frac{d_1}{2}+\frac{d_2}{2}\right)}{\Gamma\left(\frac{d_1}{2}\right)\Gamma\left(\frac{d_2}{2}\right)}\left(\frac{d_1}{d_2}\right)^{\frac{d_1}{2}}y^{\frac{d_1}{2}-1}\left(1+\frac{d_1}{d_2}y\right)^{-\frac{d_1+d_2}{2}},\quad y&gt;0.
+\]</span></p>
+<p>This means that <span class="math inline">\(Y\)</span> has the <strong><em>F</em>-distribution</strong>.</p>
 </section><section id="problem-2" class="level2"><h2 class="anchored" data-anchor-id="problem-2">Problem 2</h2>
-</section><section id="problem-3" class="level2"><h2 class="anchored" data-anchor-id="problem-3">Problem 3</h2>
-</section><section id="problem-4" class="level2"><h2 class="anchored" data-anchor-id="problem-4">Problem 4</h2>
-</section><section id="problem-5" class="level2"><h2 class="anchored" data-anchor-id="problem-5">Problem 5</h2>
-</section><section id="submission" class="level2"><h2 class="anchored" data-anchor-id="submission">Submission</h2>
+<p>If the discrete random variable <span class="math inline">\(X\)</span> has the <em>funky-ass distribution</em> (<em>FAS</em>), then its range is <span class="math inline">\(\text{Range}(X)=\mathbb{N}\)</span> and its pmf is</p>
+<p><span class="math display">\[
+P(X=k)=\binom{k+r-1}{k}(1-p)^kp^r\quad k=0,\,1,\,2,\,3,\,...,
+\]</span></p>
+<p>where the parameters <span class="math inline">\(r\in\mathbb{N}\)</span> and <span class="math inline">\(0&lt;p&lt;1\)</span> are constants. We denote this <span class="math inline">\(X\sim\text{FAS}(r,\,p)\)</span>.</p>
+<ol type="a">
+<li>Use what you know about probability to find the value of this infinite series:</li>
+</ol>
+<p><span class="math display">\[
+\sum\limits_{k=0}^\infty
+\binom{k+r-1}{k}(1-p)^k.
+\]</span></p>
+<ol start="2" type="a">
+<li>Compute the MGF of <span class="math inline">\(X\)</span>;</li>
+<li>Use the definition of the expected value to compute the mean of <span class="math inline">\(X\)</span>;</li>
+<li>Use the MGF to compute the mean of <span class="math inline">\(X\)</span> and verify that you get the same answer you got before;</li>
+<li>Consider an iid collection <span class="math inline">\(X_i\overset{\text{iid}}{\sim}\text{FAS}(r,\,p)\)</span> and derive the distribution of the sum <span class="math inline">\(S_n=\sum_{i=1}^nX_i\)</span>.</li>
+</ol></section><section id="problem-3" class="level2"><h2 class="anchored" data-anchor-id="problem-3">Problem 3</h2>
+<p>Let <span class="math inline">\(X_1\)</span>, <span class="math inline">\(X_2\)</span>, …, <span class="math inline">\(X_n\)</span> be iid from a <em>log-normal distribution</em>, which you first met on <a href="../lab/lab-8.html#task-2">Lab 8</a>. So the density of the <span class="math inline">\(X_i\)</span> is</p>
+<p><span class="math display">\[
+f_X(x\mid \theta)
+=
+\frac{1}{x\sqrt{2\pi}}\exp\left(-\frac{1}{2}(\ln x - \theta)^2\right),\quad x&gt;0.
+\]</span></p>
+<ol type="a">
+<li>What is the maximum likelihood estimator of <span class="math inline">\(\theta\in\mathbb{R}\)</span>?</li>
+<li>What is the sampling distribution of the estimator?</li>
+<li>What is the MSE of the estimator?</li>
+<li>Based on the MSE, what are the statistical properties of this estimator?</li>
+</ol></section><section id="problem-4" class="level2"><h2 class="anchored" data-anchor-id="problem-4">Problem 4</h2>
+<p>Consider these data:</p>
+<p><span class="math display">\[
+X_1,\,X_2,\,...,\,X_n\overset{\text{iid}}{\sim}\text{N}(0,\,\theta).
+\]</span></p>
+<ol type="a">
+<li>What is the maximum likelihood estimator of <span class="math inline">\(\theta&gt;0\)</span>?</li>
+<li>What is the sampling distribution of the estimator?</li>
+<li>What is the MSE of the estimator?</li>
+<li>Based on the MSE, what are the statistical properties of this estimator?</li>
+</ol></section><section id="problem-5" class="level2"><h2 class="anchored" data-anchor-id="problem-5">Problem 5</h2>
+<p>Let <span class="math inline">\(X_1\)</span>, <span class="math inline">\(X_2\)</span>, …, <span class="math inline">\(X_n\)</span> be iid from some member of this parametric family:</p>
+<p><span class="math display">\[
+f(x\,|\,\theta)
+=
+\frac{1}{2\theta}\exp\left(-\frac{|x|}{\theta}\right), \quad -\infty&lt;x&lt;\infty.
+\]</span></p>
+<ol type="a">
+<li>What is the maximum likelihood estimator of <span class="math inline">\(\theta&gt;0\)</span>?</li>
+<li>What is the sampling distribution of the estimator?</li>
+<li>What is the MSE of the estimator?</li>
+<li>Based on the MSE, what are the statistical properties of this estimator?</li>
+</ol></section><section id="submission" class="level2"><h2 class="anchored" data-anchor-id="submission">Submission</h2>
 <p>You are free to compose your solutions for this problem set however you wish (scan or photograph written work, handwriting capture on a tablet device, LaTeX, Quarto, whatever) as long as the final product is a single PDF file. You must upload this to Gradescope and mark the pages associated with each problem.</p>
 <p>Do not forget to include the following:</p>
 <ul>
