@@ -1,0 +1,66 @@
+---
+title: "Problem Set 8"
+subtitle: Due Monday December 7 at 3PM
+editor: 
+  mode: source
+---
+
+
+```{r}
+#| echo: false
+q_no <- 0
+```
+
+## Problem `{r} q_no` 
+
+{{< include bank/_doodle-alt.qmd >}}
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+## Problem `{r} q_no` 
+
+{{< include bank/joint-distributions/gamma-gamma-hierarchy.qmd >}}
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+## Problem `{r} q_no` 
+
+{{< include bank/random-variables-discrete/pascal.qmd >}}
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+## Problem `{r} q_no` 
+
+{{< include bank/mle/mle-lognormal.qmd >}}
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+## Problem `{r} q_no` 
+
+{{< include bank/mle/mle-normal-variance.qmd >}}
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+## Problem `{r} q_no` 
+
+{{< include bank/mle/mle-laplace.qmd >}}
+
+## Submission
+
+{{< include bank/_submission.qmd >}}
+

@@ -1,0 +1,12 @@
+Let $X_1$, $X_2$, ..., $X_n$ be iid from a *log-normal distribution*, which you first met on [Lab 8](/lab/lab-8.html#task-2). So the density of the $X_i$ is
+
+$$
+f(x\mid \theta)
+=
+\frac{1}{x\sqrt{2\pi}}\exp\left(-\frac{1}{2}(\ln x - \theta)^2\right),\quad x>0.
+$$
+
+a.  What is the maximum likelihood estimator of $\theta\in\mathbb{R}$?
+a.  What is the sampling distribution of the estimator?
+a.  What is the MSE of the estimator?
+a.  Based on the MSE, what are the statistical properties of this estimator?
