@@ -158,6 +158,8 @@ website:
             text: Lab 8
           - href: lab/lab-9.qmd
             text: Lab 9
+          - href: lab/lab-11.qmd
+            text: Lab 11
       - section: "Exam Study Guides"
         contents:
           - href: problems/midterm-1-guide.qmd
