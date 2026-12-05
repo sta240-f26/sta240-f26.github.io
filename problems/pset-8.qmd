@@ -1,6 +1,6 @@
 ---
 title: "Problem Set 8"
-subtitle: Due Monday December 7 at 3PM
+subtitle: Due Tuesday December 8 at 3PM
 editor: 
   mode: source
 ---
