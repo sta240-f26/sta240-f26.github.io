@@ -131,3 +131,26 @@ shinyApp(ui = ui, server = server)
 ```
 
 ## Derivations
+
+::: {.callout-note collapse="true"}
+## Moment-generating function of N(0, 1)
+$$
+\begin{aligned}
+M(t)&=E[e^{tX}] && \text{definition}\\
+&=\int_{-\infty}^\infty e^{tx}\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}x^2}\,\textrm{d}x && \text{LOTUS}\\
+&=\int_{-\infty}^\infty\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}x^2+tx}\,\textrm{d}x && \text{combine base-$e$ terms}\\
+&=\int_{-\infty}^\infty\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}(x^2-2tx)}\,\textrm{d}x && \text{factor out -1/2}\\
+&=\int_{-\infty}^\infty\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}(x^2-2tx+t^2-t^2)}\,\textrm{d}x && \text{add/subtract $t^2$}\\
+&=\int_{-\infty}^\infty\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}[(x-t)^2-t^2]}\,\textrm{d}x && \text{factor first three terms}\\
+&=\int_{-\infty}^\infty\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}(x-t)^2+\frac{1}{2}t^2}\,\textrm{d}x && \text{distribute -1/2}\\
+&=\int_{-\infty}^\infty\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}(x-t)^2}e^{\frac{1}{2}t^2}\,\textrm{d}x\\
+&=e^{\frac{1}{2}t^2}\int_{-\infty}^\infty\underbrace{\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}(x-t)^2}}_{\textrm{N}(t,\,1)\text{ PDF}}\,\textrm{d}x&&\text{pull constant out of integral}\\
+&=e^{\frac{1}{2}t^2}\cdot 1&&\text{PDFs integrate to 1}\\
+&=e^{\frac{1}{2}t^2}.
+\end{aligned}
+$$
+
+This works for any $t\in\mathbb{R}$.
+
+:::
+
