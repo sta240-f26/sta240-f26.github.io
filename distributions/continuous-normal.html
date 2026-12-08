@@ -565,6 +565,12 @@ window.Quarto = {
  <span class="menu-text">Lab 9</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lab/lab-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 11</span></a>
+  </div>
+</li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -586,6 +592,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../problems/midterm-2-guide.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Midterm 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../problems/final-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Final</span></a>
   </div>
 </li>
       </ul>
@@ -775,6 +787,37 @@ server &lt;- function(input, output) {
 shinyApp(ui = ui, server = server)
 </a></code></pre>
 </section><section id="derivations" class="level2"><h2 class="anchored" data-anchor-id="derivations">Derivations</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Moment-generating function of N(0, 1)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math display">\[
+\begin{aligned}
+M(t)&amp;=E[e^{tX}] &amp;&amp; \text{definition}\\
+&amp;=\int_{-\infty}^\infty e^{tx}\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}x^2}\,\textrm{d}x &amp;&amp; \text{LOTUS}\\
+&amp;=\int_{-\infty}^\infty\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}x^2+tx}\,\textrm{d}x &amp;&amp; \text{combine base-$e$ terms}\\
+&amp;=\int_{-\infty}^\infty\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}(x^2-2tx)}\,\textrm{d}x &amp;&amp; \text{factor out -1/2}\\
+&amp;=\int_{-\infty}^\infty\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}(x^2-2tx+t^2-t^2)}\,\textrm{d}x &amp;&amp; \text{add/subtract $t^2$}\\
+&amp;=\int_{-\infty}^\infty\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}[(x-t)^2-t^2]}\,\textrm{d}x &amp;&amp; \text{factor first three terms}\\
+&amp;=\int_{-\infty}^\infty\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}(x-t)^2+\frac{1}{2}t^2}\,\textrm{d}x &amp;&amp; \text{distribute -1/2}\\
+&amp;=\int_{-\infty}^\infty\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}(x-t)^2}e^{\frac{1}{2}t^2}\,\textrm{d}x\\
+&amp;=e^{\frac{1}{2}t^2}\int_{-\infty}^\infty\underbrace{\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}(x-t)^2}}_{\textrm{N}(t,\,1)\text{ PDF}}\,\textrm{d}x&amp;&amp;\text{pull constant out of integral}\\
+&amp;=e^{\frac{1}{2}t^2}\cdot 1&amp;&amp;\text{PDFs integrate to 1}\\
+&amp;=e^{\frac{1}{2}t^2}.
+\end{aligned}
+\]</span></p>
+<p>This works for any <span class="math inline">\(t\in\mathbb{R}\)</span>.</p>
+</div>
+</div>
+</div>
 
 
 </section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">

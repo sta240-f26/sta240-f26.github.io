@@ -542,6 +542,12 @@ window.Quarto = {
  <span class="menu-text">Lab 9</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lab/lab-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 11</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -563,6 +569,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../problems/midterm-2-guide.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Midterm 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../problems/final-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Final</span></a>
   </div>
 </li>
       </ul>
@@ -668,7 +680,7 @@ M(t)&amp;=E[e^{tX}]\\
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-MGF of the geometric (from PSET 5)
+MGF of the geometric (from PSET 6)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -746,13 +758,13 @@ p\sum\limits_{k=1}^\infty (1-p)^{k-1}
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-MGF of the logarithmic (from Midterm 2)
+MGF of the logarithmic (from Midterm 2 Study Guide)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>On Midterm 2, I introduced a random variable <span class="math inline">\(Z\)</span> with parameter <span class="math inline">\(0&lt;p&lt;1\)</span>, <span class="math inline">\(\text{Range}(Z)=\{1,\, 2,\, 3,\, 4,\, ...\}\)</span>, and probability mass function</p>
+<p>Consider a random variable <span class="math inline">\(Z\)</span> with parameter <span class="math inline">\(0&lt;p&lt;1\)</span>, <span class="math inline">\(\text{Range}(Z)=\{1,\, 2,\, 3,\, 4,\, ...\}\)</span>, and probability mass function</p>
 <p><span class="math display">\[
 P(Z=k)
 =
@@ -818,11 +830,76 @@ P(Z=k)
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-MGF of the negative binomial (from PSET 7)
+MGF from Midterm 2
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Let <span class="math inline">\(Z\)</span> be a discrete random variable with <span class="math inline">\(\text{Range}(Z)=\{1,\, 2,\, 3,\, ...\}\)</span>, parameter <span class="math inline">\(0&lt;p&lt;1\)</span>, and probability mass function:</p>
+<p><span class="math display">\[
+P(Z=k)=\underbrace{\frac{(1-p)^2}{p}}_{\begin{matrix}\text{normalizing}\\\text{constant}\end{matrix}}\underbrace{kp^k}_{\text{kernel}},\quad k=1,\, 2,\, 3,\,...
+\]</span></p>
+<p>If you’re willing to take my word that it’s valid, you could perform the following kernel trick to derive a new infinite series identity:</p>
+<p><span class="math display">\[
+\sum\limits_{k=1}^\infty P(Z=k)=\sum\limits_{k=1}^\infty \frac{(1-p)^2}{p}kp^k
+=
+\frac{(1-p)^2}{p}\sum\limits_{k=1}^\infty kp^k=1
+\implies
+\sum\limits_{k=1}^\infty kp^k=\frac{p}{(1-p)^2}
+\]</span></p>
+<p>So, a valid PMF gives you a free infinite series identity as a byproduct.</p>
+<p>Now compute the MGF:</p>
+<p><span class="math display">\[
+    \begin{aligned}
+        M_Z(t)
+        &amp;=
+        E(e^{tZ})
+        \\
+        &amp;=
+        \sum\limits_{k=1}^\infty e^{tk}P(Z=k)
+        &amp;&amp;\text{LOTUS}
+        \\
+        &amp;=
+        \sum\limits_{k=1}^\infty e^{tk}\frac{(1-p)^2}{p}kp^k
+        \\
+        &amp;=
+        \frac{(1-p)^2}{p}
+        \sum\limits_{k=1}^\infty e^{tk}kp^k
+        \\
+        &amp;=
+        \frac{(1-p)^2}{p}
+        \sum\limits_{k=1}^\infty (e^{t})^kkp^k
+        \\
+        &amp;=
+        \frac{(1-p)^2}{p}
+        \sum\limits_{k=1}^\infty k(pe^t)^k
+        \\
+        &amp;=
+        \frac{(1-p)^2}{p}
+        \frac{pe^t}{(1-pe^t)^2}
+        &amp;&amp;
+        \text{kernel trick!}
+        \\
+        &amp;=
+        \frac{(1-p)^2e^t}{(1-pe^t)^2}.
+    \end{aligned}
+\]</span></p>
+<p>So, the kernel trick gave us an identity that we recycled to compute the MGF.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+MGF of the negative binomial (from PSET 8)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>You recently met the <strong>negative binomial</strong> (<strong>NB</strong>) distribution. If <span class="math inline">\(X\sim\text{NB}(r,\,p)\)</span>, then <span class="math inline">\(r\in\mathbb{N}\)</span> and <span class="math inline">\(0&lt;p&lt;1\)</span>, <span class="math inline">\(\text{Range}(X)=\mathbb{N}\)</span>, and the PMF is</p>
 <p><span class="math display">\[
@@ -858,8 +935,8 @@ M_{X}(t) &amp; = \mathbb{E}\left[e^{tX}\right] \\ &amp; = \sum_{k = 0}^{\infty}{
 </div>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -868,7 +945,7 @@ MGF of the gamma (from lecture)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>If <span class="math inline">\(X\sim\text{Gamma}(\alpha,\,\beta)\)</span> for some <span class="math inline">\(\alpha,\,\beta&gt;0\)</span>, then <span class="math inline">\(\text{Range}(X)=(0,\,\infty)\)</span> and the density is</p>
 <p><span class="math display">\[
@@ -910,17 +987,17 @@ f(x)=\underbrace{\frac{\beta^\alpha}{\Gamma(\alpha)}}_{\begin{matrix}\text{norma
 </div>
 </div>
 </div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-MGF of the normal (from lecture and PSET 7)
+MGF of the normal (from lecture)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Let <span class="math inline">\(X\sim\text{N}(\mu,\,\sigma^2)\)</span>. So <span class="math inline">\(\mu\in\mathbb{R}\)</span>, <span class="math inline">\(\sigma&gt;0\)</span>, <span class="math inline">\(\text{Range}(X)=\mathbb{R}\)</span>, and the pdf is</p>
 <p><span class="math display">\[
@@ -1019,10 +1096,9 @@ e^{tx}
 .
 \end{aligned}
 \]</span></p>
-<p>I can’t believe I just typed all of that up at 1AM. What has my life become?</p>
-<p>But set aside my existential crisis and recognize two things:</p>
+<p>Recognize two things:</p>
 <ul>
-<li>This formula for the MGF of <span class="math inline">\(\text{N}(\mu,\,\sigma^2)\)</span> is exactly what we have <a href="../distributions/continuous-normal.html">here</a> and what you derived on PSET 7 (using much simpler means!);</li>
+<li>This formula for the MGF of <span class="math inline">\(\text{N}(\mu,\,\sigma^2)\)</span> is exactly what we have <a href="../distributions/continuous-normal.html">here</a>;</li>
 <li>To perform the calculation, as in the previous eighty examples I just recapped, we recycled the identity that we got from the kernel trick.</li>
 </ul>
 </div>
