@@ -166,6 +166,8 @@ website:
             text: Midterm 1
           - href: problems/midterm-2-guide.qmd
             text: Midterm 2
+          - href: problems/final-guide.qmd
+            text: Final
             
   page-footer:
     right: 'This page is built with [Quarto](https://quarto.org/).'
