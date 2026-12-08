@@ -1,0 +1,7 @@
+Imagine we have a pair of fair, four-sided dice. The faces of Die 1 are numbered 1, 2, 3, 4 and the faces of Die 2 are numbered 2, 3, 4, 5. When we roll the dice, we get two numbers. Define a random variable $X$ which is the *maximum* of the two numbers we rolled.
+
+a. What is the range of $X$?
+a. What is the PMF of $X$?
+a. Sketch the PMF and CDF of $X$;
+a. Compute $E(X)$.
+

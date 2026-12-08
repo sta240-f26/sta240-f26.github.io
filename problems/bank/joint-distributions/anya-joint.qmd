@@ -1,0 +1,15 @@
+
+Let $(X, Y)$ have the following joint pdf:
+
+$$
+f_{X,Y}(x,y)=\begin{cases}
+    1, &x > 0,\ 0<y<1-x/2,\\
+    0, &\text{otherwise.}
+\end{cases}
+$$
+
+a. Sketch the range of $(X,Y)$.
+a. Find the marginal density $f_X(x)$.
+a. Find the marginal density $f_Y(y)$.
+a. Find the conditional pdf $f_{Y \mid X}(y \mid x)$. You should be able to recognize it. Sketch the pdf $f_{Y\mid X}(y \mid 3/2)$.
+a. Compute $E(Y \mid X = 3/2)$.

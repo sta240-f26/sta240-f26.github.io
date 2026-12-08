@@ -1,0 +1,16 @@
+Suppose $X$ is a random variable whose mgf is given by the series
+
+$$
+M(t) = \frac{1}{2}\sum_{k=0}^{\infty} \left(\frac{1}{2}\right)^{k} e^{tk}.
+$$
+
+a. Using the above mgf, determine the range and pmf of $X$. 
+a. Using the geometric series formula, show that $M(t)$ has the following closed-form expression, and figure out what the constant $b$ is:
+  $$
+  M(t)=
+  \begin{cases}
+      \dfrac{1}{2-e^t}, &t<b,\\
+      \infty, &t\geq b,
+  \end{cases}
+  $$
+a. Use $M(t)$ to compute $E(X)$ and $\mathrm{var}(X)$.

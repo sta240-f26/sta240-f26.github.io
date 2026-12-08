@@ -1,0 +1,14 @@
+Imagine that we have iid data $X_1$, $X_2$, ..., $X_n$ from a member of this parametric family:
+
+$$
+f_X(x\,|\,\theta)=
+\begin{cases}
+\frac{1}{\theta}x^{\frac{1}{\theta}-1} & 0<x<1 \\
+0 & \text{else}.
+\end{cases}
+$$
+
+a. Compute the maximum likelihood estimator of $\theta>0$.
+a. What is the *exact* sampling distribution of the MLE? 
+a. What is the mean-squared error (MSE) of the estimator?
+a. Is the estimator biased? Consistent? How do you know?
