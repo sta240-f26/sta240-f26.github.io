@@ -1,0 +1,377 @@
+---
+title: "Final Exam Study Guide"
+format: html
+editor: 
+  mode: source
+draft: false
+---
+
+Our final exam will take place on Monday December 14 at 2:00 PM in **Old Chem 116** (*not* our usual classroom). The only resource you are allowed is both sides of one 8.5" x 11" sheet of notes. There will be 11 problems, and they will break down as follows:
+
+1. (undisclosed check on your visual intuition)
+1. (undisclosed check on your conceptual understanding)
+1. probability proof
+1. counting problem
+1. conditional probability and independence
+1. discrete random variables
+1. continuous random variables
+1. the moment-generating function
+1. transformations
+1. joint distributions
+1. maximum likelihood estimation
+
+Below are new practice problems for each topic, as well as guidance about what course materials to refer to if you want more review.
+
+::: callout-tip
+## Reminder: exam grace
+
+The final exam is essentially "Midterm 1 redo + Midterm 2 redo + one extra question." As such, if you do better on this than you did on a previous exam, I have no problem rewarding you for that. So we'll do the following:
+
+- if your subscore on Final Exam Questions 3 - 6 is better than your entire Midterm 1 score, I will replace your Midterm 1 score;
+- if your subscore on Final Exam Questions 7 - 10 is better than your entire Midterm 2 score, I will replace your Midterm 2 score.
+
+Furthermore, these are not mutually exclusive. If you qualify, I will replace both midterms.
+
+:::
+
+
+## Probability spaces
+
+```{r}
+#| echo: false
+q_no <- 1
+```
+
+### Problem `{r} q_no`
+
+{{< include bank/basic-rules/disjoint-complements.qmd >}}
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+### Problem `{r} q_no`
+
+{{< include bank/basic-rules/bonferroni-2.qmd >}}
+
+### Want more review?
+
+- [Lecture notes](/lecture-notes/02-probability-spaces.pdf) on probability spaces, axioms, and rules;
+- [Problem Set 1](/problems/pset-1.html): problems 4 - 8;
+- [Problem Set 2](/problems/pset-2.html): problems 2 - 3.
+- [Midterm 1 Study Guide](/problems/midterm-1-guide.html#probability-spaces);
+- Midterm 1: problem 3.
+
+::: {.callout-tip collapse="true"}
+## Advice for writing proofs
+
+I included this at the end of the [lecture notes](/lecture-notes/02-probability-spaces.pdf) on probability rules:
+
+1. **Draw a picture**. Probability behaves like area, so see if you can make sense of the theorem statement by drawing and shading blobs;
+1. **Take hints from the statement**. The statement of the theorem to be proven often gives a hint at what tools will be used. In "$P(A)=1-P(A^c)$," the presence of "1" tips you off that the first axiom will probably show up. In "$P(A)\leq P(B)$," the presence of an inequality tips you off that the second axiom will probably show up, and so on. In the future for example, if the theorem statement has probabilities *subtracted* somewhere, maybe that's a clue that the complement rule or inclusion/exclusion will be used;
+1. **Look out for "the move."** I cannot guarantee that in 100% of all proofs, you will take a disjoint decomposition and apply additivity, but if that's not literally what you do, you're probably still using some other tool that was itself *enabled* by "the move" (eg. the complement rule). Anyway, "the move" is all about taking complicated sets and busting them into simpler disjoint pieces so that you can *add*. It's always worth a try.
+
+Furthermore, the [lecture notes](/lecture-notes/02-probability-spaces.pdf) on probability rules provide models for the structure, level of detail, and amount of discussion that is generally expected, though you will get some grace on a timed exam.
+
+:::
+
+## Counting
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+### Problem `{r} q_no`
+
+{{< include bank/counting/bridge-1.qmd >}}
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+### Problem `{r} q_no`
+
+{{< include bank/counting/elevator-1.qmd >}}
+
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+### Problem `{r} q_no`
+
+{{< include bank/counting/basic-counting.qmd >}}
+
+### Want more review?
+
+- [Lecture notes](/lecture-notes/03-counting.pdf) on counting theory;
+- [Lab 2](/lab/lab-2.html) worked examples;
+- [Lab 3](/lab/lab-3.html) worked examples;
+- [Problem Set 1](/problems/pset-1.html): problems 9 - 10;
+- [Problem Set 2](/problems/pset-2.html): problems 4 - 8;
+- [Problem Set 3](/problems/pset-3.html): problems 2 - 3;
+- [Midterm 1 Study Guide](/problems/midterm-1-guide.html);
+- Midterm 1: problem 4;
+- Odd-numbered exercises in DeGroot & Schervish Chapters 1.6 - 1.8, 1.12.
+
+::: {.callout-tip collapse="true"}
+## Advice for solving counting problems
+
+I included this at the top of [Lab 3](/lab/lab-3.html):
+
+1. (**do as little counting as possible**) Let's face it: counting, like integration, is a huge pain in the ass. So we don't want to do any more than we have to. Your first step should always be to simplify the problem as far as you possibly can using set theory and the probability rules: is this event the union of other events? are those events disjoint? might the complement be *easier* to work with? is there a *partition* that could help me? Only after you have exhausted all of those options should you count;
+1. (**clarify what a single outcome consists of**) If I am studying the result of four coin flips, a single outcome is not H versus T. It's a string like HHTH or TTTH. Once you're clear on what an outcome consists of, decompose it into its distinct traits. In this example, each of the four flips is a trait. Once you've decomposed an outcome into traits, you can invoke the *counting principle*: count the traits separately and multiply. At a very high level, that's "all we are doing," but things can get elaborate;
+1. (**clarify the role of order and replacement**) You will probably do this in tandem with the surrounding items, but until you've answered the questions "does order matter" and "am I replacing or not" for yourself, you have no clue what tool you need to use;
+    - **Pro-tip**: "order" may not really mean "order." When we ask "does order matter or not," really what we are often asking is: "does it matter who gets what?" In other words, when we draw balls from the jar to fill our $k$ slots, are those slots *distinguishable* or not? Are they named? Are they labeled? Do they have distinct identities or *roles*? If so, then the order in which the balls are drawn corresponds to "who got what." If "who gets what" is relevant in your application (eg. if Ethel getting red and Seamus getting blue counts as a distinct outcome from Ethel getting blue and Seamus getting red), then order matters. The birthday problem below is a classic example of this;
+1. (**count $S$ first**) In all of these counting problems, at some point you must apply $P(A)=\#(A)/\#(S)$. I typically recommend that you start at the bottom and work your way up. So figure out $\#(S)$, and then move on to $\#(A)$. $\#(S)$ will often be easier to compute, and the process of doing so will force you to clarify what you need to clarify from above, which will help with $\#(A)$ later.
+
+:::
+
+## Conditional probability and independence
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+### Problem `{r} q_no`
+
+{{< include bank/conditional-probability/conditional-inequality.qmd >}}
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+### Problem `{r} q_no` ★
+
+{{< include bank/conditional-probability/anya-coffee.qmd >}}
+
+### Want more review?
+
+- [Lecture notes](/lecture-notes/04-conditional-probability.pdf) with worked examples;
+    - The lil' [app](/lecture-notes/05-disease-testing.html) on disease testing;
+- [Lecture notes](/lecture-notes/06-independence.pdf) on independence;
+- [Problem Set 2](/problems/pset-2.html): problems 9 - 10;
+- [Problem Set 3](/problems/pset-3.html): problems 4 - 8;
+- [Problem Set 4](/problems/pset-4.html): problems 2 - 3;
+- [Midterm 1 Study Guide](/problems/midterm-1-guide.html);
+- Midterm 1: problems 5 & 6;
+- Odd-numbered exercises in DeGroot & Schervish Chapter 2.
+
+## Discrete random variables
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+### Problem `{r} q_no` ★
+
+{{< include bank/random-variables-discrete/max-dice.qmd >}}
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+### Problem `{r} q_no`
+
+{{< include bank/random-variables-discrete/exponential-ceiling.qmd >}}
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+### Problem `{r} q_no`
+
+{{< include bank/random-variables-discrete/waiting-for-five-or-seven.qmd >}}
+
+### Want more review?
+
+- [Lecture notes](/lecture-notes/07-random-variables.pdf) introducing random variables;
+- Special distributions: [binomial](/distributions/discrete-binomial.html), [geometric](/distributions/discrete-geometric.html), [Poisson](/distributions/discrete-poisson.html);
+- [Lecture notes](/lecture-notes/08-expected-value.pdf) introducing expected value;
+- [Problem Set 2](/problems/pset-2.html): problem 8;
+- [Problem Set 3](/problems/pset-3.html): problems 9 - 10;
+- [Problem Set 4](/problems/pset-4.html): problems 4 - 10;
+- [Midterm 1 Study Guide](/problems/midterm-1-guide.html);
+- Midterm 1: problem 7.
+
+## Continuous random variables
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+### Problem `{r} q_no`
+
+{{< include bank/random-variables-continuous/logistic.qmd >}}
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+### Problem `{r} q_no`
+
+{{< include bank/random-variables-continuous/weird.qmd >}}
+
+### Want more review?
+
+- [Problem Set 5](/problems/pset-5.html);
+- [Problem Set 6](/problems/pset-6.html): problems 1 - 3;
+- [Midterm 2 Study Guide](/problems/midterm-2-guide.html);
+- Midterm 2: problems 1 & 3;
+- Odd-numbered exercises in DeGroot & Schervish Chapters 3.2, 5.6, 5.7.
+
+## The moment-generating function
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+### Problem `{r} q_no`
+
+{{< include bank/moments/normal-mgf.qmd >}}
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+### Problem `{r} q_no` ★
+
+{{< include bank/moments/anya-mgf.qmd >}}
+
+### Want more review?
+
+- [Lecture notes](/lecture-notes/13-mgf.pdf);
+- [Problem Set 6](/problems/pset-6.html): problems 4 - 8;
+- [Problem Set 7](/problems/pset-7.html): problem 1;
+- [Problem Set 8](/problems/pset-8.html): problem 2;
+- [Midterm 2 Study Guide](/problems/midterm-2-guide.html);
+- Midterm 2: problem 4;
+- Odd-numbered exercises in DeGroot & Schervish Chapter 4.4.
+
+::: callout-important
+## MGF digest
+
+I put together a bonus [set of notes](/lecture-notes/mgf-digest.html) that recaps every MGF example you have seen and tries to make their common structure as clear as possible.
+
+
+
+:::
+
+## Transformations
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+### Problem `{r} q_no`
+
+{{< include bank/transformations/twerkout-3.qmd >}}
+
+### Want more review?
+
+- [Lab 8](/lab/lab-8.html);
+- [Problem Set 6](/problems/pset-6.html): problem 9 - 10;
+- [Problem Set 7](/problems/pset-7.html): problem 2;
+- [Midterm 2 Study Guide](/problems/midterm-2-guide.html);
+- Midterm 2: problems 5;
+- Read DeGroot & Schervish Chapter 3.8 and do the odd-numbered exercises.
+
+## Joint distributions
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+### Problem `{r} q_no`
+
+{{< include bank/joint-distributions/anya-joint.qmd >}}
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+### Problem `{r} q_no`
+
+{{< include bank/joint-distributions/gamma-weibull-hierarchy.qmd >}}
+
+### Want more review?
+
+- [Problem Set 7](/problems/pset-7.html): problems 3 - 5;
+- [Problem Set 8](/problems/pset-8.html): problem 1;
+- [Midterm 2 Study Guide](/problems/midterm-2-guide.html);
+- Midterm 2: problems 6;
+- Odd-numbered exercises in DeGroot & Schervish Chapters 3.4 - 3.6.
+
+## Maximum likelihood estimation
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+### Problem `{r} q_no`
+
+{{< include bank/mle/mle-lomax.qmd >}}
+
+::: callout-tip
+## Work smarter not harder
+
+You've worked with this distribution before: [Midterm 2 Study Guide #6](/problems/midterm-2-guide.html#problem-6). 
+:::
+
+
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+### Problem `{r} q_no` ★
+
+{{< include bank/mle/mle-beta.qmd >}}
+
+::: callout-tip
+## Work smarter not harder
+
+You've worked with this distribution before: [Problem Set 7 #2d](/problems/pset-7.html#problem-2). 
+:::
+
+
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+### Problem `{r} q_no`
+
+{{< include bank/mle/mle-weibull.qmd >}}
+
+::: callout-tip
+## Work smarter not harder
+
+It's the same distribution family you worked with in the transformations section above.
+:::
+
+### Want more review?
+
+- [Lab 11](/lab/lab-11.html);
+- [Problem Set 8](/problems/pset-8.html): problems 3 - 5;
+
+
