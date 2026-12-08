@@ -1,0 +1,14 @@
+A café records the orders of its customers, classifying each by time of day (Morning, Afternoon, or Evening) and by drink ordered (Espresso, Drip Coffee, or Tea). The joint proportions of all orders are given in the following table:
+
+| | Espresso | Drip Coffee | Tea | 
+| --- | ---- | --- | --- | 
+| **Morning**   | 0.20 | 0.15 | 0.05 |
+| **Afternoon** | 0.14 | 0.15 | 0.13 |
+| **Evening**   | 0.06 | 0.04 | 0.08 |
+
+
+
+a. A customer is selected at random. What is the probability that they ordered Espresso?
+a. A customer is selected at random and turns out to have ordered in the Morning. What is the probability that they ordered Espresso?
+a. Are the events Morning and Espresso independent? Justify your answer.
+a. Let $X$ be the drink ordered (1 = Espresso, 2 = Drip Coffee, 3 = Tea) and $Y$ be the time of day (1 = Morning, 2 = Afternoon, 3 = Evening). Are $X$ and $Y$ independent random variables? Justify your answer.
