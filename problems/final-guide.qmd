@@ -371,7 +371,16 @@ It's the same distribution family you worked with in the transformations section
 
 ### Want more review?
 
+- Lecture notes on the [main idea](/lecture-notes/18-mle-1) and [worked examples](/lecture-notes/19-mle-2.html);
 - [Lab 11](/lab/lab-11.html);
 - [Problem Set 8](/problems/pset-8.html): problems 3 - 5;
 
 
+::: callout-important
+## MLE digest
+
+I put together a bonus [set of notes](/lecture-notes/mle-digest.html) that recaps every MLE example you have seen and tries to make their common structure as clear as possible.
+
+
+
+:::

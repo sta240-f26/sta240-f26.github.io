@@ -1,0 +1,25 @@
+---
+title: "MLE digest"
+format: html
+---
+
+Problem 11 on the final exam will present you with a parametric distribution family that you may or may not have seen before, and you will be asked to do the following:
+
+a. Derive the likelihood function and the log-likelihood function. To do this successfully, you need to be comfortable with pre-calc stuff: algebra, PEMDAS, especially your log and exponent properties. Your algebraic manipulations in this step should be goal-directed. We know in the next step that we're going to have to differentiate the log-likelihood function with respect to $\theta$, so get things in a form where that derivative is as easy to take as possible;
+a. Derive the maximum likelihood estimator (MLE). So, we're back in Calc I: take a derivative, set it equal to zero, and solve. Within a timed exam, I don't expect you to check the second derivative. As with all the examples below, there is one critical point, it is the global maximizer, so it's fine;
+a. The estimator you derive is a function of the $X_i$, which are random, and so the estimator is also random. What is its distribution? To find it, you may have to apply the [change-of-variables formula](/lab/lab-8.html) and recall the behavior of [sums and averages](/lecture-notes/15-sums-and-averages.pdf);
+a. Once you have the sampling distribution of the estimator, you can compute the estimator's mean, variance, bias, mean-squared-error (MSE) and observe what the statistical properties are. If the sampling distribution belongs to a familiar family, you can lift the formulas for mean and variance off the shelf without any new derivations.
+
+
+| source | distribution | $\hat{\theta}_n$ | sampling distribution | properties |
+|------|------|------|------|------|
+| [Lecture](/lecture-notes/19-mle-2.html) |  $\text{N}(\theta,\,1)$    |   $\frac{1}{n}\sum\limits_{i=1}^nX_i$   |   $\text{N}(\theta,\,1/n)$   |  unbiased, consistent    |
+| [Lecture](/lecture-notes/19-mle-2.html) |  $\text{Exponential}(\theta)$    |   $\frac{n}{\sum_{i=1}^nX_i}$   |   $\text{IG}(n,\,n\theta)$   | biased, consistent     |
+| [Lab 11](/lab/lab-11.html) |   $\text{Rayleigh}(\theta)$   |  $\frac{1}{2n}\sum\limits_{i=1}^nX_i^2$    |   $\text{Gamma}(n,\,n/\theta)$   |   unbiased, consistent   |
+| [PSET 8](/problems/pset-8.html#problem-3) |  $\text{LogNormal}(\theta,\,1)$    |   $\frac{1}{n}\sum\limits_{i=1}^n\ln X_i$   |   $\text{N}(\theta,\,1/n)$   |  unbiased, consistent    |
+| [PSET 8](/problems/pset-8.html#problem-4) |  $\text{N}(0,\,\theta)$    |   $\frac{1}{n}\sum\limits_{i=1}^nX_i^2$   |   $\text{Gamma}(n/2,\,n/2\theta)$   |  unbiased, consistent    |
+| [PSET 8](/problems/pset-8.html#problem-5) |   $\frac{1}{2\theta}\exp\left(-\frac{|x|}{\theta}\right)$   |   $\frac{1}{n}\sum\limits_{i=1}^n|X_i|$   |  $\text{Gamma}(n,\,n/\theta)$    |  unbiased, consistent    |
+| [Study Guide](/problems/final-guide.html#problem-18) |   $\theta(x+1)^{-(\theta+1)}$   |   $\frac{n}{\sum_{i=1}^n\ln(X_i+1)}$   | $\text{IG}(n,\,n\theta)$   | biased, consistent  |
+| [Study Guide](/problems/final-guide.html#problem-19) |   $\frac{1}{\theta}x^{\frac{1}{\theta}-1}$   |   $-\frac{1}{n}\sum\limits_{i=1}^n\ln X_i$   | $\text{Gamma}(n,\,n/\theta)$   | unbiased, consistent  |
+| [Study Guide](/problems/final-guide.html#problem-20) |  $\frac{k}{\theta}x^{k-1}\exp\left(-\frac{x^k}{\theta}\right)$    |   $\frac{1}{n}\sum\limits_{i=1}^nX_i^k$   |      $\text{Gamma}(n,\,n/\theta)$    |  unbiased, consistent      |
+

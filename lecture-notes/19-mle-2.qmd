@@ -1,0 +1,307 @@
+---
+title: "Maximum likelihood estimation"
+subtitle: Worked examples
+format: html
+---
+
+Below are two complete, worked examples of maximum likelihood problems. You also have the solutions to [Lab 11](/lab/lab-11.html). The final exam will feature a problem with exactly the same format as these examples, so study them carefully. The steps are as follows:
+
+1. Compute the (log-)likelihood function;
+1. Compute the maximum likelihood estimator;
+1. Derive the *exact* sampling distribution of the estimator;
+1. Derive the mean-squared-error (MSE) of the estimator and identify its statistical properties (biased? consistent?).
+
+Step 1 requires you to be fluent with algebraic manipulations from pre-calculus, especially your log and exponent properties. Step 2 requires you to be fluent in your derivative rules. Step 3 requires you to to be fluent with [change-of-variables](/lab/lab-8.html) and [sums and averages](/lecture-notes/15-sums-and-averages.pdf) of iid random variables. As such, these problems synthesize a lot of the technical skills that you will need in future statistical theory courses. Furthermore, the steps are cumulative. You can't do Step 3 correctly if you muck up Steps 1 and 2. So, to ace the final, you need to get your arms around the entire process. 
+
+
+
+## Example: normal distribution
+
+Consider
+
+$$
+X_1,\,X_2,\,...,\,X_n\overset{\text{iid}}{\sim}\text{N}(\theta,\,1).
+$$
+
+In other words, the data come from a normal distribution with an unknown mean $\theta$ and a known variance of 1. The density of the distribution is
+
+$$
+f(x;\,\theta)=\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}(x-\theta)^2},\quad x\in\mathbb{R}.
+$$
+
+So the likelihood function is
+
+$$
+\begin{aligned}
+L(\theta;\,X_{1:n})
+&=
+\prod_{i=1}^n
+f(X_i;\,\theta)
+\\
+&=
+\prod_{i=1}^n
+\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}(X_i-\theta)^2}
+\\
+&=
+\left(\frac{1}{\sqrt{2\pi}}\right)^n
+e^{-\frac{1}{2}\sum\limits_{i=1}^n(X_i-\theta)^2},
+\end{aligned}
+$$
+
+and the log-likelihood function is
+
+$$
+\begin{aligned}
+\ell(\theta;\,X_{1:n})
+&=
+\ln L(\theta;\,X_{1:n})
+\\
+&=
+\ln\left[
+\left(\frac{1}{\sqrt{2\pi}}\right)^n
+e^{-\frac{1}{2}\sum\limits_{i=1}^n(X_i-\theta)^2}
+\right]
+\\
+&=
+\ln\left[
+\left(\frac{1}{\sqrt{2\pi}}\right)^n
+\right]
+-\frac{1}{2}\sum\limits_{i=1}^n(X_i-\theta)^2.
+\end{aligned}
+$$
+
+We optimize this by taking the derivative with respect to $\theta$. Note that the first term does not depend on $\theta$, so its derivative is zero. Applying the chain rule to the second term, we get
+
+$$
+\begin{aligned}
+\frac{\text{d}\ell}{\text{d}\theta}
+&=
+-\frac{1}{2}\sum\limits_{i=1}^n
+2(X_i-\theta)(-1)
+\\
+&=
+\sum\limits_{i=1}^n(X_i-\theta)
+\\
+&=
+\sum\limits_{i=1}^nX_i-n\theta.
+\end{aligned}
+$$
+
+Setting this equal to zero and solving for $\theta$, we get
+
+$$
+\begin{aligned}
+\sum\limits_{i=1}^nX_i-n\theta
+&=0
+\\
+\sum\limits_{i=1}^nX_i
+&=n\theta
+\\
+\frac{1}{n}\sum\limits_{i=1}^nX_i
+&=\theta.
+\end{aligned}
+$$
+
+Since the second derivative of the log-likelihood function is
+
+$$
+\frac{\text{d}^2\ell}{\text{d}\theta^2}=-n<0,
+$$
+
+we know that this is indeed a maximum. So the maximum likelihood estimator for $\theta$ is
+
+$$
+\hat{\theta}_n=\frac{1}{n}\sum\limits_{i=1}^nX_i=\bar{X}_n.
+$$
+
+This is a random variable because it depends on the $X_i$, which are random. Since $X_i\overset{\text{iid}}{\sim}\text{N}(\theta,\,1)$, we know that
+
+$$
+\sum_{i=1}^nX_i\sim\text{N}(n\theta,\,n)
+$$
+
+and, consequently,
+
+$$
+\bar{X}_n\sim\text{N}\left(\theta,\,\frac{1}{n}\right).
+$$
+
+So the exact sampling distribution of the estimator is
+
+$$
+\hat{\theta}_n\sim\text{N}\left(\theta,\,\frac{1}{n}\right).
+$$
+
+It follows that the mean and variance of the estimator are
+
+$$
+\begin{aligned}
+E(\hat{\theta}_n)
+&=
+\theta
+\\
+\text{var}(\hat{\theta}_n)
+&=
+\frac{1}{n}.
+\end{aligned}
+$$
+
+This implies that the bias of the estimator is
+
+$$
+E(\hat{\theta}_n)-\theta=\theta-\theta=0.
+$$
+
+So this estimator is *unbiased*. Finally, the full MSE is
+
+$$
+\begin{aligned}
+\text{MSE}
+&=
+\text{bias}^2+\text{variance}
+\\
+&=
+\left[
+E(\hat{\theta}_n)-\theta
+\right]^2
++
+\text{var}(\hat{\theta}_n)
+\\
+&=
+0+\frac{1}{n}
+\\
+&=
+\frac{1}{n}.
+\end{aligned}
+$$
+
+As $n\to\infty$, this goes to zero, so the estimator is *consistent*.
+
+
+
+## Example: the exponential distribution
+
+Consider 
+
+$$
+X_1,\,X_2,\,...,\,X_n\overset{\text{iid}}{\sim}\text{Exponential}(\theta).
+$$
+
+Recall that $\text{Exponential}(\theta)$ is the same as $\text{Gamma}(1,\,\theta)$ and the density of the distribution is 
+
+$$
+f(x;\,\theta)=\theta e^{-\theta x},\quad x>0.
+$$
+
+So the likelihood function is
+
+$$
+\begin{aligned}
+L(\theta;\,X_{1:n})
+&=
+\prod_{i=1}^n
+f(X_i;\,\theta)
+\\
+&=
+\prod_{i=1}^n
+\theta e^{-\theta X_i}
+\\
+&=
+\theta^n
+\prod_{i=1}^n
+e^{-\theta X_i}
+\\
+&=
+\theta^n
+e^{-\theta\sum\limits_{i=1}^nX_i},
+\end{aligned}
+$$
+
+and the log-likelihood function is 
+
+$$
+\begin{aligned}
+\ell(\theta;\,X_{1:n})
+&=
+\ln L(\theta;\,X_{1:n})
+\\
+&=
+\ln
+\left[
+\theta^n
+e^{-\theta\sum\limits_{i=1}^nX_i}
+\right]
+\\
+&=
+\ln \theta^n
++
+\ln 
+e^{-\theta\sum\limits_{i=1}^nX_i}
+\\
+&=
+n\ln \theta 
+-\theta\sum\limits_{i=1}^nX_i.
+\end{aligned}
+$$
+
+We optimize this by taking the derivative with respect to $\theta$, setting it equal to zero, and solving:
+
+$$
+\begin{aligned}
+\frac{\text{d}\ell}{\text{d}\theta}=\frac{n}{\theta}-\sum\limits_{i=1}^nX_i&=0\\
+\frac{n}{\theta}&=\sum\limits_{i=1}^nX_i\\
+\frac{n}{\sum\limits_{i=1}^nX_i}&=\theta.
+\end{aligned}
+$$
+
+So the maximum likelihood estimator for the exponential distribution is 
+
+$$
+\hat{\theta}_n=\frac{n}{\sum\limits_{i=1}^nX_i}=\frac{1}{\bar{X}_n}.
+$$
+
+This is a random variable because it depends on the $X_i$, which are random. We know that $X_i\overset{\text{iid}}{\sim}\text{Gamma}(1,\,\theta)$ and so we know from [lecture](/lecture-notes/15-sums-and-averages.pdf) that $\bar{X}_n\sim\text{Gamma}(n,\,n\theta)$. Consequently, the distribution of $\hat{\theta}_n=1/\bar{X}_n$ is [*inverse gamma*](/distributions/continuous-inverse-gamma.html), which you derived on [Problem Set 6 #9d](/problems/pset-6.html#problem-9). 
+
+Since the exact sampling distribution of the estimator is $\hat{\theta}_n\sim\text{IG}(n,\,n\theta)$, we know that the mean and variance are 
+
+$$
+\begin{aligned}
+E(\hat{\theta}_n)
+&=
+\frac{n\theta}{n-1}
+\\
+\text{var}(\hat{\theta}_n)
+&=
+\frac{n^2\theta^2}{(n-1)^2(n-2)}.
+\end{aligned}
+$$
+
+This implies that the bias of the estimator is 
+
+$$
+E(\hat{\theta}_n)-\theta=\frac{n\theta}{n-1}-\theta=\frac{n\theta-(n-1)\theta}{n-1}=\frac{n\theta-n\theta+\theta}{n-1}=\frac{\theta}{n-1}>0.
+$$
+
+So this estimator is *biased upward*. On average, it is an overestimate. Finally, the full MSE is 
+
+$$
+\begin{aligned}
+\text{MSE}
+&=
+\text{bias}^2+\text{variance}
+\\
+&=
+\left[
+E(\hat{\theta}_n)-\theta
+\right]^2
++
+\text{var}(\hat{\theta}_n)
+\\
+&=
+\frac{\theta^2}{(n-1)^2}
++
+\frac{n^2\theta^2}{(n-1)^2(n-2)}.
+\end{aligned}
+$$
+
+As $n\to\infty$, this goes to zero, so the estimator is *consistent*.
