@@ -67,9 +67,38 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <meta property="og:title" content="Maximum likelihood estimation – STA 240 Fall 2026">
-<meta property="og:description" content="Examples">
+<meta property="og:description" content="Worked examples">
 <meta property="og:site_name" content="STA 240 Fall 2026">
 </head>
 
@@ -555,8 +584,15 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#example-normal-distribution" id="toc-example-normal-distribution" class="nav-link active" data-scroll-target="#example-normal-distribution">Example: normal distribution</a></li>
+  <li><a href="#example-the-exponential-distribution" id="toc-example-the-exponential-distribution" class="nav-link" data-scroll-target="#example-the-exponential-distribution">Example: the exponential distribution</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -564,7 +600,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Maximum likelihood estimation</h1>
-<p class="subtitle lead">Examples</p>
+<p class="subtitle lead">Worked examples</p>
 </div>
 
 
@@ -581,8 +617,258 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>Below are two complete, worked examples of maximum likelihood problems. You also have the solutions to <a href="../lab/lab-11.html">Lab 11</a>. The final exam will feature a problem with exactly the same format as these examples, so study them carefully. The steps are as follows:</p>
+<ol type="1">
+<li>Compute the (log-)likelihood function;</li>
+<li>Compute the maximum likelihood estimator;</li>
+<li>Derive the <em>exact</em> sampling distribution of the estimator;</li>
+<li>Derive the mean-squared-error (MSE) of the estimator and identify its statistical properties (biased? consistent?).</li>
+</ol>
+<p>Step 1 requires you to be fluent with algebraic manipulations from pre-calculus, especially your log and exponent properties. Step 2 requires you to be fluent in your derivative rules. Step 3 requires you to to be fluent with <a href="../lab/lab-8.html">change-of-variables</a> and <a href="../lecture-notes/15-sums-and-averages.pdf">sums and averages</a> of iid random variables. As such, these problems synthesize a lot of the technical skills that you will need in future statistical theory courses. Furthermore, the steps are cumulative. You can’t do Step 3 correctly if you muck up Steps 1 and 2. So, to ace the final, you need to get your arms around the entire process.</p>
+<section id="example-normal-distribution" class="level2">
+<h2 class="anchored" data-anchor-id="example-normal-distribution">Example: normal distribution</h2>
+<p>Consider</p>
+<p><span class="math display">\[
+X_1,\,X_2,\,...,\,X_n\overset{\text{iid}}{\sim}\text{N}(\theta,\,1).
+\]</span></p>
+<p>In other words, the data come from a normal distribution with an unknown mean <span class="math inline">\(\theta\)</span> and a known variance of 1. The density of the distribution is</p>
+<p><span class="math display">\[
+f(x;\,\theta)=\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}(x-\theta)^2},\quad x\in\mathbb{R}.
+\]</span></p>
+<p>So the likelihood function is</p>
+<p><span class="math display">\[
+\begin{aligned}
+L(\theta;\,X_{1:n})
+&amp;=
+\prod_{i=1}^n
+f(X_i;\,\theta)
+\\
+&amp;=
+\prod_{i=1}^n
+\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}(X_i-\theta)^2}
+\\
+&amp;=
+\left(\frac{1}{\sqrt{2\pi}}\right)^n
+e^{-\frac{1}{2}\sum\limits_{i=1}^n(X_i-\theta)^2},
+\end{aligned}
+\]</span></p>
+<p>and the log-likelihood function is</p>
+<p><span class="math display">\[
+\begin{aligned}
+\ell(\theta;\,X_{1:n})
+&amp;=
+\ln L(\theta;\,X_{1:n})
+\\
+&amp;=
+\ln\left[
+\left(\frac{1}{\sqrt{2\pi}}\right)^n
+e^{-\frac{1}{2}\sum\limits_{i=1}^n(X_i-\theta)^2}
+\right]
+\\
+&amp;=
+\ln\left[
+\left(\frac{1}{\sqrt{2\pi}}\right)^n
+\right]
+-\frac{1}{2}\sum\limits_{i=1}^n(X_i-\theta)^2.
+\end{aligned}
+\]</span></p>
+<p>We optimize this by taking the derivative with respect to <span class="math inline">\(\theta\)</span>. Note that the first term does not depend on <span class="math inline">\(\theta\)</span>, so its derivative is zero. Applying the chain rule to the second term, we get</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{\text{d}\ell}{\text{d}\theta}
+&amp;=
+-\frac{1}{2}\sum\limits_{i=1}^n
+2(X_i-\theta)(-1)
+\\
+&amp;=
+\sum\limits_{i=1}^n(X_i-\theta)
+\\
+&amp;=
+\sum\limits_{i=1}^nX_i-n\theta.
+\end{aligned}
+\]</span></p>
+<p>Setting this equal to zero and solving for <span class="math inline">\(\theta\)</span>, we get</p>
+<p><span class="math display">\[
+\begin{aligned}
+\sum\limits_{i=1}^nX_i-n\theta
+&amp;=0
+\\
+\sum\limits_{i=1}^nX_i
+&amp;=n\theta
+\\
+\frac{1}{n}\sum\limits_{i=1}^nX_i
+&amp;=\theta.
+\end{aligned}
+\]</span></p>
+<p>Since the second derivative of the log-likelihood function is</p>
+<p><span class="math display">\[
+\frac{\text{d}^2\ell}{\text{d}\theta^2}=-n&lt;0,
+\]</span></p>
+<p>we know that this is indeed a maximum. So the maximum likelihood estimator for <span class="math inline">\(\theta\)</span> is</p>
+<p><span class="math display">\[
+\hat{\theta}_n=\frac{1}{n}\sum\limits_{i=1}^nX_i=\bar{X}_n.
+\]</span></p>
+<p>This is a random variable because it depends on the <span class="math inline">\(X_i\)</span>, which are random. Since <span class="math inline">\(X_i\overset{\text{iid}}{\sim}\text{N}(\theta,\,1)\)</span>, we know that</p>
+<p><span class="math display">\[
+\sum_{i=1}^nX_i\sim\text{N}(n\theta,\,n)
+\]</span></p>
+<p>and, consequently,</p>
+<p><span class="math display">\[
+\bar{X}_n\sim\text{N}\left(\theta,\,\frac{1}{n}\right).
+\]</span></p>
+<p>So the exact sampling distribution of the estimator is</p>
+<p><span class="math display">\[
+\hat{\theta}_n\sim\text{N}\left(\theta,\,\frac{1}{n}\right).
+\]</span></p>
+<p>It follows that the mean and variance of the estimator are</p>
+<p><span class="math display">\[
+\begin{aligned}
+E(\hat{\theta}_n)
+&amp;=
+\theta
+\\
+\text{var}(\hat{\theta}_n)
+&amp;=
+\frac{1}{n}.
+\end{aligned}
+\]</span></p>
+<p>This implies that the bias of the estimator is</p>
+<p><span class="math display">\[
+E(\hat{\theta}_n)-\theta=\theta-\theta=0.
+\]</span></p>
+<p>So this estimator is <em>unbiased</em>. Finally, the full MSE is</p>
+<p><span class="math display">\[
+\begin{aligned}
+\text{MSE}
+&amp;=
+\text{bias}^2+\text{variance}
+\\
+&amp;=
+\left[
+E(\hat{\theta}_n)-\theta
+\right]^2
++
+\text{var}(\hat{\theta}_n)
+\\
+&amp;=
+0+\frac{1}{n}
+\\
+&amp;=
+\frac{1}{n}.
+\end{aligned}
+\]</span></p>
+<p>As <span class="math inline">\(n\to\infty\)</span>, this goes to zero, so the estimator is <em>consistent</em>.</p>
+</section>
+<section id="example-the-exponential-distribution" class="level2">
+<h2 class="anchored" data-anchor-id="example-the-exponential-distribution">Example: the exponential distribution</h2>
+<p>Consider</p>
+<p><span class="math display">\[
+X_1,\,X_2,\,...,\,X_n\overset{\text{iid}}{\sim}\text{Exponential}(\theta).
+\]</span></p>
+<p>Recall that <span class="math inline">\(\text{Exponential}(\theta)\)</span> is the same as <span class="math inline">\(\text{Gamma}(1,\,\theta)\)</span> and the density of the distribution is</p>
+<p><span class="math display">\[
+f(x;\,\theta)=\theta e^{-\theta x},\quad x&gt;0.
+\]</span></p>
+<p>So the likelihood function is</p>
+<p><span class="math display">\[
+\begin{aligned}
+L(\theta;\,X_{1:n})
+&amp;=
+\prod_{i=1}^n
+f(X_i;\,\theta)
+\\
+&amp;=
+\prod_{i=1}^n
+\theta e^{-\theta X_i}
+\\
+&amp;=
+\theta^n
+\prod_{i=1}^n
+e^{-\theta X_i}
+\\
+&amp;=
+\theta^n
+e^{-\theta\sum\limits_{i=1}^nX_i},
+\end{aligned}
+\]</span></p>
+<p>and the log-likelihood function is</p>
+<p><span class="math display">\[
+\begin{aligned}
+\ell(\theta;\,X_{1:n})
+&amp;=
+\ln L(\theta;\,X_{1:n})
+\\
+&amp;=
+\ln
+\left[
+\theta^n
+e^{-\theta\sum\limits_{i=1}^nX_i}
+\right]
+\\
+&amp;=
+\ln \theta^n
++
+\ln
+e^{-\theta\sum\limits_{i=1}^nX_i}
+\\
+&amp;=
+n\ln \theta
+-\theta\sum\limits_{i=1}^nX_i.
+\end{aligned}
+\]</span></p>
+<p>We optimize this by taking the derivative with respect to <span class="math inline">\(\theta\)</span>, setting it equal to zero, and solving:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{\text{d}\ell}{\text{d}\theta}=\frac{n}{\theta}-\sum\limits_{i=1}^nX_i&amp;=0\\
+\frac{n}{\theta}&amp;=\sum\limits_{i=1}^nX_i\\
+\frac{n}{\sum\limits_{i=1}^nX_i}&amp;=\theta.
+\end{aligned}
+\]</span></p>
+<p>So the maximum likelihood estimator for the exponential distribution is</p>
+<p><span class="math display">\[
+\hat{\theta}_n=\frac{n}{\sum\limits_{i=1}^nX_i}=\frac{1}{\bar{X}_n}.
+\]</span></p>
+<p>This is a random variable because it depends on the <span class="math inline">\(X_i\)</span>, which are random. We know that <span class="math inline">\(X_i\overset{\text{iid}}{\sim}\text{Gamma}(1,\,\theta)\)</span> and so we know from <a href="../lecture-notes/15-sums-and-averages.pdf">lecture</a> that <span class="math inline">\(\bar{X}_n\sim\text{Gamma}(n,\,n\theta)\)</span>. Consequently, the distribution of <span class="math inline">\(\hat{\theta}_n=1/\bar{X}_n\)</span> is <a href="../distributions/continuous-inverse-gamma.html"><em>inverse gamma</em></a>, which you derived on <a href="../problems/pset-6.html#problem-9">Problem Set 6 #9d</a>.</p>
+<p>Since the exact sampling distribution of the estimator is <span class="math inline">\(\hat{\theta}_n\sim\text{IG}(n,\,n\theta)\)</span>, we know that the mean and variance are</p>
+<p><span class="math display">\[
+\begin{aligned}
+E(\hat{\theta}_n)
+&amp;=
+\frac{n\theta}{n-1}
+\\
+\text{var}(\hat{\theta}_n)
+&amp;=
+\frac{n^2\theta^2}{(n-1)^2(n-2)}.
+\end{aligned}
+\]</span></p>
+<p>This implies that the bias of the estimator is</p>
+<p><span class="math display">\[
+E(\hat{\theta}_n)-\theta=\frac{n\theta}{n-1}-\theta=\frac{n\theta-(n-1)\theta}{n-1}=\frac{n\theta-n\theta+\theta}{n-1}=\frac{\theta}{n-1}&gt;0.
+\]</span></p>
+<p>So this estimator is <em>biased upward</em>. On average, it is an overestimate. Finally, the full MSE is</p>
+<p><span class="math display">\[
+\begin{aligned}
+\text{MSE}
+&amp;=
+\text{bias}^2+\text{variance}
+\\
+&amp;=
+\left[
+E(\hat{\theta}_n)-\theta
+\right]^2
++
+\text{var}(\hat{\theta}_n)
+\\
+&amp;=
+\frac{\theta^2}{(n-1)^2}
++
+\frac{n^2\theta^2}{(n-1)^2(n-2)}.
+\end{aligned}
+\]</span></p>
+<p>As <span class="math inline">\(n\to\infty\)</span>, this goes to zero, so the estimator is <em>consistent</em>.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
