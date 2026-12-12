@@ -140,9 +140,18 @@ $$
 \end{aligned}
 $$
 
-So, the kernel trick gave us an identity that we recycled to compute the MGF.
+So, the kernel trick gave us an identity that we recycled to compute the MGF. Note that this only works if 
 
-**Note**: this is definitely *not* the most efficient way to write this up. For that, see the PSET 5 solutions. I'm just writing it this way to make a point about the structure of the calculation. 
+$$
+\begin{aligned}
+0&<e^t(1-p)<1\\
+0&<e^t<\frac{1}{1-p}\\
+-\infty&<t<\ln\frac{1}{1-p}\\
+-\infty&<t<-\ln(1-p).
+\end{aligned}
+$$
+
+**Note**: this is definitely *not* the most efficient way to write this up. I'm just writing it this way to make a point about the structure of the calculation. 
 :::
 
 ::: {.callout-tip collapse="true"}
@@ -210,7 +219,16 @@ $$
 \end{aligned}
 $$
 
-So, the kernel trick gave us an identity that we recycled to compute the MGF.
+So, the kernel trick gave us an identity that we recycled to compute the MGF.  Note that this only works if 
+
+$$
+\begin{aligned}
+0&<pe^t<1\\
+0&<e^t<\frac{1}{p}\\
+0&<t<\ln\frac{1}{p}\\
+0&<t<-\ln p.
+\end{aligned}
+$$
 
 :::
 
@@ -229,7 +247,7 @@ $$
 =
 \frac{(1-p)^2}{p}\sum\limits_{k=1}^\infty kp^k=1
 \implies 
-\sum\limits_{k=1}^\infty kp^k=\frac{p}{(1-p)^2}
+\sum\limits_{k=1}^\infty kp^k=\frac{p}{(1-p)^2}\quad 0<p<1.
 $$
 
 So, a valid PMF gives you a free infinite series identity as a byproduct.
@@ -272,7 +290,16 @@ $$
     \end{aligned}
 $$
 
-So, the kernel trick gave us an identity that we recycled to compute the MGF.
+So, the kernel trick gave us an identity that we recycled to compute the MGF. Note that this only works if 
+
+$$
+\begin{aligned}
+0&<pe^t<1\\
+0&<e^t<\frac{1}{p}\\
+0&<t<\ln\frac{1}{p}\\
+0&<t<-\ln p.
+\end{aligned}
+$$
 
 
 
@@ -310,14 +337,23 @@ $$
 \begin{aligned}
 M_{X}(t) & = \mathbb{E}\left[e^{tX}\right] \\ & = \sum_{k = 0}^{\infty}{e^{tk} P(X = k)} \\
 & = \sum_{k = 0}^{\infty}{e^{tk}  \binom{k + r - 1}{k}(1-p)^{k}p^{r}} \\
-& = p^{r}\sum_{k = 0}^{\infty}{\cdot \binom{k + r - 1}{k}\left((1 - p)e^{t}\right)^{k}} \\
-& = p^{r}\sum_{k = 0}^{\infty}{\cdot \binom{k + r - 1}{k}\left[1-1+(1 - p)e^{t}\right]^{k}} \\
-& = p^{r}\sum_{k = 0}^{\infty}{\cdot \binom{k + r - 1}{k}\left[1-[1-(1 - p)e^{t}]\right]^{k}} \\
-& = p^{r}\frac{1}{1-(1 - p)e^{t}}. && \text{identity from kernel trick!}\\
+& = p^{r}\sum_{k = 0}^{\infty}{ \binom{k + r - 1}{k}\left((1 - p)e^{t}\right)^{k}} \\
+& = p^{r}\sum_{k = 0}^{\infty}{ \binom{k + r - 1}{k}\left[1-1+(1 - p)e^{t}\right]^{k}} \\
+& = p^{r}\sum_{k = 0}^{\infty}{ \binom{k + r - 1}{k}\left[1-[1-(1 - p)e^{t}]\right]^{k}} \\
+& = p^{r}\frac{1}{[1-(1 - p)e^{t}]^r}. && \text{identity from kernel trick!}\\
 \end{aligned}
 $$
 
-So, the kernel trick gave us an identity that we recycled to compute the MGF.
+So, the kernel trick gave us an identity that we recycled to compute the MGF. Note that this only works if 
+
+$$
+\begin{aligned}
+0&<e^t(1-p)<1\\
+0&<e^t<\frac{1}{1-p}\\
+-\infty&<t<\ln\frac{1}{1-p}\\
+-\infty&<t<-\ln(1-p).
+\end{aligned}
+$$
 
 :::
 
@@ -358,11 +394,11 @@ $$
           &=\int_0^\infty e^{tx}\frac{\beta^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\beta x}\,\text{d} x && \text{LOTUS}\\
           &=\frac{\beta^\alpha}{\Gamma(\alpha)}\int_0^\infty x^{\alpha-1}e^{tx}e^{-\beta x}\,\text{d} x && \text{pull out constant}\\
           &=\frac{\beta^\alpha}{\Gamma(\alpha)}\int_0^\infty x^{\alpha-1}e^{tx-\beta x}\,\text{d} x&& \text{combine base-e terms}\\
-`         &=\frac{\beta^\alpha}{\Gamma(\alpha)}\int_0^\infty x^{\alpha-1}e^{(t-\beta) x}\,\text{d} x&& \text{factor out }x\\
-`         &=\frac{\beta^\alpha}{\Gamma(\alpha)}\int_0^\infty x^{\alpha-1}e^{-(\beta-t) x}\,\text{d} x&& \text{factor out -1}\\
+         &=\frac{\beta^\alpha}{\Gamma(\alpha)}\int_0^\infty x^{\alpha-1}e^{(t-\beta) x}\,\text{d} x&& \text{factor out }x\\
+         &=\frac{\beta^\alpha}{\Gamma(\alpha)}\int_0^\infty x^{\alpha-1}e^{-(\beta-t) x}\,\text{d} x&& \text{factor out -1}\\
           &=\frac{\beta^\alpha}{\Gamma(\alpha)}\int_0^\infty \underbrace{x^{\alpha-1}e^{-(\beta-t)x}}_{\text{kernel of Gamma}(\alpha,\,\beta-t)}\,\text{d} x && \text{recognize}\\
           &=\frac{\beta^\alpha}{{\Gamma(\alpha)}}\frac{{\Gamma(\alpha)}}{(\beta-t)^\alpha}\\
-          &=\left(\frac{\beta}{\beta-t}\right)^\alpha.
+          &=\left(\frac{\beta}{\beta-t}\right)^\alpha, &&t<\beta.
       \end{align*}
 $$
 
