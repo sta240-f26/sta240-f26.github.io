@@ -747,8 +747,16 @@ p\sum\limits_{k=1}^\infty (1-p)^{k-1}
     .
 \end{aligned}
 \]</span></p>
-<p>So, the kernel trick gave us an identity that we recycled to compute the MGF.</p>
-<p><strong>Note</strong>: this is definitely <em>not</em> the most efficient way to write this up. For that, see the PSET 5 solutions. I’m just writing it this way to make a point about the structure of the calculation.</p>
+<p>So, the kernel trick gave us an identity that we recycled to compute the MGF. Note that this only works if</p>
+<p><span class="math display">\[
+\begin{aligned}
+0&amp;&lt;e^t(1-p)&lt;1\\
+0&amp;&lt;e^t&lt;\frac{1}{1-p}\\
+-\infty&amp;&lt;t&lt;\ln\frac{1}{1-p}\\
+-\infty&amp;&lt;t&lt;-\ln(1-p).
+\end{aligned}
+\]</span></p>
+<p><strong>Note</strong>: this is definitely <em>not</em> the most efficient way to write this up. I’m just writing it this way to make a point about the structure of the calculation.</p>
 </div>
 </div>
 </div>
@@ -820,7 +828,15 @@ P(Z=k)
             \frac{\ln(1-pe^t)}{\ln(1-p)}.
 \end{aligned}
 \]</span></p>
-<p>So, the kernel trick gave us an identity that we recycled to compute the MGF.</p>
+<p>So, the kernel trick gave us an identity that we recycled to compute the MGF. Note that this only works if</p>
+<p><span class="math display">\[
+\begin{aligned}
+0&amp;&lt;pe^t&lt;1\\
+0&amp;&lt;e^t&lt;\frac{1}{p}\\
+0&amp;&lt;t&lt;\ln\frac{1}{p}\\
+0&amp;&lt;t&lt;-\ln p.
+\end{aligned}
+\]</span></p>
 </div>
 </div>
 </div>
@@ -846,7 +862,7 @@ P(Z=k)=\underbrace{\frac{(1-p)^2}{p}}_{\begin{matrix}\text{normalizing}\\\text{c
 =
 \frac{(1-p)^2}{p}\sum\limits_{k=1}^\infty kp^k=1
 \implies
-\sum\limits_{k=1}^\infty kp^k=\frac{p}{(1-p)^2}
+\sum\limits_{k=1}^\infty kp^k=\frac{p}{(1-p)^2}\quad 0&lt;p&lt;1.
 \]</span></p>
 <p>So, a valid PMF gives you a free infinite series identity as a byproduct.</p>
 <p>Now compute the MGF:</p>
@@ -885,7 +901,15 @@ P(Z=k)=\underbrace{\frac{(1-p)^2}{p}}_{\begin{matrix}\text{normalizing}\\\text{c
         \frac{(1-p)^2e^t}{(1-pe^t)^2}.
     \end{aligned}
 \]</span></p>
-<p>So, the kernel trick gave us an identity that we recycled to compute the MGF.</p>
+<p>So, the kernel trick gave us an identity that we recycled to compute the MGF. Note that this only works if</p>
+<p><span class="math display">\[
+\begin{aligned}
+0&amp;&lt;pe^t&lt;1\\
+0&amp;&lt;e^t&lt;\frac{1}{p}\\
+0&amp;&lt;t&lt;\ln\frac{1}{p}\\
+0&amp;&lt;t&lt;-\ln p.
+\end{aligned}
+\]</span></p>
 </div>
 </div>
 </div>
@@ -925,13 +949,21 @@ p^r\sum\limits_{k=0}^\infty \binom{k+r-1}{k}(1-p)^k=1
 \begin{aligned}
 M_{X}(t) &amp; = \mathbb{E}\left[e^{tX}\right] \\ &amp; = \sum_{k = 0}^{\infty}{e^{tk} P(X = k)} \\
 &amp; = \sum_{k = 0}^{\infty}{e^{tk}  \binom{k + r - 1}{k}(1-p)^{k}p^{r}} \\
-&amp; = p^{r}\sum_{k = 0}^{\infty}{\cdot \binom{k + r - 1}{k}\left((1 - p)e^{t}\right)^{k}} \\
-&amp; = p^{r}\sum_{k = 0}^{\infty}{\cdot \binom{k + r - 1}{k}\left[1-1+(1 - p)e^{t}\right]^{k}} \\
-&amp; = p^{r}\sum_{k = 0}^{\infty}{\cdot \binom{k + r - 1}{k}\left[1-[1-(1 - p)e^{t}]\right]^{k}} \\
-&amp; = p^{r}\frac{1}{1-(1 - p)e^{t}}. &amp;&amp; \text{identity from kernel trick!}\\
+&amp; = p^{r}\sum_{k = 0}^{\infty}{ \binom{k + r - 1}{k}\left((1 - p)e^{t}\right)^{k}} \\
+&amp; = p^{r}\sum_{k = 0}^{\infty}{ \binom{k + r - 1}{k}\left[1-1+(1 - p)e^{t}\right]^{k}} \\
+&amp; = p^{r}\sum_{k = 0}^{\infty}{ \binom{k + r - 1}{k}\left[1-[1-(1 - p)e^{t}]\right]^{k}} \\
+&amp; = p^{r}\frac{1}{[1-(1 - p)e^{t}]^r}. &amp;&amp; \text{identity from kernel trick!}\\
 \end{aligned}
 \]</span></p>
-<p>So, the kernel trick gave us an identity that we recycled to compute the MGF.</p>
+<p>So, the kernel trick gave us an identity that we recycled to compute the MGF. Note that this only works if</p>
+<p><span class="math display">\[
+\begin{aligned}
+0&amp;&lt;e^t(1-p)&lt;1\\
+0&amp;&lt;e^t&lt;\frac{1}{1-p}\\
+-\infty&amp;&lt;t&lt;\ln\frac{1}{1-p}\\
+-\infty&amp;&lt;t&lt;-\ln(1-p).
+\end{aligned}
+\]</span></p>
 </div>
 </div>
 </div>
@@ -976,11 +1008,11 @@ f(x)=\underbrace{\frac{\beta^\alpha}{\Gamma(\alpha)}}_{\begin{matrix}\text{norma
           &amp;=\int_0^\infty e^{tx}\frac{\beta^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\beta x}\,\text{d} x &amp;&amp; \text{LOTUS}\\
           &amp;=\frac{\beta^\alpha}{\Gamma(\alpha)}\int_0^\infty x^{\alpha-1}e^{tx}e^{-\beta x}\,\text{d} x &amp;&amp; \text{pull out constant}\\
           &amp;=\frac{\beta^\alpha}{\Gamma(\alpha)}\int_0^\infty x^{\alpha-1}e^{tx-\beta x}\,\text{d} x&amp;&amp; \text{combine base-e terms}\\
-`         &amp;=\frac{\beta^\alpha}{\Gamma(\alpha)}\int_0^\infty x^{\alpha-1}e^{(t-\beta) x}\,\text{d} x&amp;&amp; \text{factor out }x\\
-`         &amp;=\frac{\beta^\alpha}{\Gamma(\alpha)}\int_0^\infty x^{\alpha-1}e^{-(\beta-t) x}\,\text{d} x&amp;&amp; \text{factor out -1}\\
+         &amp;=\frac{\beta^\alpha}{\Gamma(\alpha)}\int_0^\infty x^{\alpha-1}e^{(t-\beta) x}\,\text{d} x&amp;&amp; \text{factor out }x\\
+         &amp;=\frac{\beta^\alpha}{\Gamma(\alpha)}\int_0^\infty x^{\alpha-1}e^{-(\beta-t) x}\,\text{d} x&amp;&amp; \text{factor out -1}\\
           &amp;=\frac{\beta^\alpha}{\Gamma(\alpha)}\int_0^\infty \underbrace{x^{\alpha-1}e^{-(\beta-t)x}}_{\text{kernel of Gamma}(\alpha,\,\beta-t)}\,\text{d} x &amp;&amp; \text{recognize}\\
           &amp;=\frac{\beta^\alpha}{{\Gamma(\alpha)}}\frac{{\Gamma(\alpha)}}{(\beta-t)^\alpha}\\
-          &amp;=\left(\frac{\beta}{\beta-t}\right)^\alpha.
+          &amp;=\left(\frac{\beta}{\beta-t}\right)^\alpha, &amp;&amp;t&lt;\beta.
       \end{align*}
 \]</span></p>
 <p>So, the same integral identity we derived from the kernel trick gets immediately recycled to compute the MGF.</p>
